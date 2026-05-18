@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión — NeuralAcademy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; background: #0a0a16; color: #f1f5f9; }
+
+    h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+    body {
+      background-image:
+        radial-gradient(ellipse at top left, rgba(139, 92, 246, 0.18), transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(52, 211, 153, 0.12), transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .bg-gradient-hero {
+      background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #34d399 100%);
+    }
+
+    .bg-card-glass {
+      background: linear-gradient(160deg, rgba(30,30,55,0.8), rgba(15,15,30,0.6));
+      backdrop-filter: blur(12px);
+    }
+
+    .glow-primary { box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); }
+    .glow-accent { box-shadow: 0 0 30px rgba(59, 130, 246, 0.35); }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-6 relative">
+
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+
+  <div class="relative w-full max-w-md">
+
+    <!-- BACK -->
+    <a href="{% url 'landing' %}" class="inline-flex items-center gap-2 text-slate-400 hover:text-white mb-6 text-sm transition">
+      <i class="icon-arrow-left"></i> Volver al inicio
+    </a>
+
+    <!-- CARD -->
+    <div class="bg-card-glass border border-[#2a2a44] rounded-2xl p-8 glow-primary">
+
+      <div class="flex flex-col items-center text-center mb-8">
+
+        <div class="w-14 h-14 rounded-xl bg-gradient-hero flex items-center justify-center glow-accent mb-4">
+          <i class="icon-brain text-white text-2xl"></i>
+        </div>
+
+        <h1 class="text-2xl font-bold text-white">
+          Bienvenido de vuelta
+        </h1>
+
+        <p class="text-slate-400 text-sm mt-1">
+          Ingresa para acceder al contenido
+        </p>
+
+      </div>
+
+      <!-- FORM -->
+       {% if form.errors %}
+        <div class="bg-red-500/10 border border-red-500 text-red-300 text-sm p-3 rounded-lg">
+          Usuario o contraseña incorrectos.
+        </div>
+{% endif %}
+      <form action="{% url 'login' %}" method="post" class="space-y-5">
+
+        {% csrf_token %}
+
+        <div>
+          <label class="text-sm font-medium mb-2 block text-slate-200">
+            Usuario
+          </label>
+
+          <input
+            name="username"
+            type="text"
+            placeholder="Ingrese su usuario"
+            class="w-full px-4 py-3 rounded-lg bg-[#1a1a30] border border-[#2a2a44] text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/40 outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-medium mb-2 block text-slate-200">
+            Contraseña
+          </label>
+
+          <input
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-lg bg-[#1a1a30] border border-[#2a2a44] text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/40 outline-none transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-lg bg-gradient-hero text-white font-semibold glow-primary hover:scale-[1.02] transition"
+        >
+          Ingresar
+        </button>
+
+        <div class="flex items-center gap-2 justify-center text-sm mt-2">
+          <span class="text-slate-500">¿No tienes cuenta?</span>
+          <a href="{% url 'register' %}" class="text-violet-300 hover:text-white transition">
+            Crear cuenta
+          </a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralAcademy — Inteligencia Artificial y Redes Neuronales</title>
+  <meta name="description" content="Plataforma educativa sobre Inteligencia Artificial, Redes Neuronales y Arquitecturas modernas como CNN, RNN y Transformers." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+  <style>
+    :root {
+      --bg: #0a0a16;
+      --panel: #11112090;
+      --border: #2a2a44;
+      --neon-violet: #8b5cf6;
+      --neon-blue: #3b82f6;
+      --neon-green: #34d399;
+    }
+    html, body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: #f1f5f9; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    body {
+      background-image:
+        radial-gradient(ellipse at top left, rgba(139, 92, 246, 0.18), transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(52, 211, 153, 0.12), transparent 50%);
+      background-attachment: fixed;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #34d399 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bg-gradient-hero { background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #34d399 100%); }
+    .bg-card-glass { background: linear-gradient(160deg, rgba(30,30,55,0.8), rgba(15,15,30,0.6)); backdrop-filter: blur(12px); }
+    .glow-primary { box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); }
+    .glow-accent { box-shadow: 0 0 30px rgba(59, 130, 246, 0.35); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hover-scale { transition: transform 0.2s ease; }
+    .hover-scale:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0a0a16]/70 border-b border-[#2a2a44]">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="landing.html" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-gradient-hero glow-primary flex items-center justify-center">
+          <i class="icon-brain text-white text-lg"></i>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white">NeuralAcademy</span>
+      </a>
+      <a href="{% url 'login' %}" class="px-5 py-2 rounded-lg bg-gradient-hero text-white font-semibold glow-primary hover-scale">
+        Iniciar Sesión
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-40"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-24 md:py-36 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2a2a44] bg-[#11112050] backdrop-blur text-sm text-slate-400 mb-8">
+        <i class="icon-sparkles text-emerald-400"></i>
+        Plataforma educativa de nueva generación
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6 text-white">
+        Inteligencia Artificial
+        <br />
+        <span class="text-gradient">y Redes Neuronales</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+        Explora los fundamentos teóricos, arquitecturas y aplicaciones de la IA moderna.
+        Desde el perceptrón hasta los Transformers, todo en un solo lugar.
+      </p>
+      <a href="{% url 'login' %}" class="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-hero text-white font-semibold text-lg glow-primary hover-scale">
+        Explorar Contenido
+        <i class="icon-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="bg-card-glass border border-[#2a2a44] rounded-2xl p-8 hover:border-violet-500/50 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-gradient-hero flex items-center justify-center mb-5 glow-accent">
+          <i class="icon-brain text-white text-xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-white">Fundamentos de IA</h3>
+        <p class="text-slate-400">Definiciones de los principales autores del campo.</p>
+      </div>
+
+      <div class="bg-card-glass border border-[#2a2a44] rounded-2xl p-8 hover:border-violet-500/50 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-gradient-hero flex items-center justify-center mb-5 glow-accent">
+          <i class="icon-network text-white text-xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-white">Redes Neuronales</h3>
+        <p class="text-slate-400">Comprende cómo emulan el cerebro humano.</p>
+      </div>
+
+      <div class="bg-card-glass border border-[#2a2a44] rounded-2xl p-8 hover:border-violet-500/50 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-gradient-hero flex items-center justify-center mb-5 glow-accent">
+          <i class="icon-cpu text-white text-xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-white">Arquitecturas</h3>
+        <p class="text-slate-400">CNN, RNN, Transformers y más explicados.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#2a2a44] mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <i class="icon-zap text-emerald-400"></i>
+        <span>© 2026 NeuralAcademy. Todos los derechos reservados.</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white">Privacidad</a>
+        <a href="#" class="hover:text-white">Términos</a>
+        <a href="#" class="hover:text-white">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

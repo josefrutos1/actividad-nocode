@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contenido </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; background: #0a0a16; color: #f1f5f9; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    body {
+      background-image:
+        radial-gradient(ellipse at top left, rgba(139, 92, 246, 0.18), transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(52, 211, 153, 0.12), transparent 50%);
+      background-attachment: fixed;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #34d399 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bg-gradient-hero { background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #34d399 100%); }
+    .bg-card-glass { background: linear-gradient(160deg, rgba(30,30,55,0.8), rgba(15,15,30,0.6)); backdrop-filter: blur(12px); }
+    .glow-primary { box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); }
+    .glow-accent { box-shadow: 0 0 30px rgba(59, 130, 246, 0.35); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0a0a16]/70 border-b border-[#2a2a44]">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="contenido.html" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-gradient-hero glow-primary flex items-center justify-center">
+          <i class="icon-brain text-white text-lg"></i>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white">NeuralAcademy</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-slate-300 hidden sm:flex items-center gap-2">
+          <i class="icon-user-circle text-violet-400"></i>
+          Hola, <span class="text-white font-semibold">{{ request.user.username }}</span>
+        </span>
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+  
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#2a2a44] text-slate-200 hover:bg-[#1a1a30] hover:text-white transition"
+          >
+            <i class="icon-log-out text-sm"></i>
+              Cerrar Sesión
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-6 py-12 space-y-16">
+
+    <!-- Header -->
+    <header class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3 text-white">
+        Contenido <span class="text-gradient">Educativo</span>
+      </h1>
+      <p class="text-slate-400 max-w-2xl mx-auto">
+        Fundamentos teóricos de la Inteligencia Artificial y las Redes Neuronales Artificiales.
+      </p>
+    </header>
+
+    <!-- A. Definiciones de IA -->
+    <section>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center glow-accent">
+          <i class="icon-book-open text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">A. Definición de Inteligencia Artificial</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-violet-500/50 transition-colors">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-violet-500/20 border border-violet-500/40 flex items-center justify-center">
+              <i class="icon-user text-violet-300"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-white">Russell &amp; Norvig</h3>
+              <p class="text-xs text-slate-400">Enfoque racional</p>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            "La rama de la informática que se ocupa de la creación de agentes inteligentes,
+que son sistemas que pueden razonar, aprender y actuar de forma autónoma"
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-blue-500/50 transition-colors">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center">
+              <i class="icon-user text-blue-300"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-white">John McCarthy</h3>
+              <p class="text-xs text-slate-400">Padre de la IA (1956)</p>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            "La ciencia e ingeniería de hacer máquinas inteligentes, especialmente programas de cómputo
+            inteligentes. Está relacionada con la tarea de usar computadoras para entender la inteligencia humana."
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-emerald-500/50 transition-colors">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
+              <i class="icon-user text-emerald-300"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-white">Marvin Minsky</h3>
+              <p class="text-xs text-slate-400">Enfoque comparativo</p>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+             "La capacidad de una máquina para
+exhibir comportamientos inteligentes que son característicos de los humanos, como el
+aprendizaje y la resolución de problemas".
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- B. Redes Neuronales Artificiales -->
+    <section>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center glow-accent">
+          <i class="icon-network text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">B. Redes Neuronales Artificiales (RNA)</h2>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-6 bg-card-glass border border-[#2a2a44] rounded-2xl p-8">
+        <div class="md:col-span-3 space-y-4 text-slate-300 leading-relaxed">
+          <p>
+            Las <span class="text-violet-300 font-semibold">Redes Neuronales Artificiales</span> son modelos
+            computacionales inspirados en la estructura y funcionamiento del cerebro humano. Están compuestas
+            por unidades de procesamiento llamadas <em>neuronas artificiales</em>, organizadas en capas e
+            interconectadas mediante <em>pesos sinápticos</em>.
+          </p>
+          <p>
+            Cada neurona recibe entradas, aplica una función de activación y propaga el resultado hacia la
+            siguiente capa. A través de un proceso de <span class="text-emerald-300 font-semibold">entrenamiento</span>
+            con grandes volúmenes de datos, la red ajusta esos pesos para reconocer patrones, clasificar
+            información y realizar predicciones cada vez más precisas.
+          </p>
+          <p>
+            Este enfoque, conocido como <span class="text-blue-300 font-semibold">aprendizaje profundo</span>
+            (Deep Learning), permite resolver problemas complejos como visión por computadora, procesamiento
+            de lenguaje natural y generación de contenido.
+          </p>
+        </div>
+
+        <!-- Diagrama SVG -->
+        <div class="md:col-span-2 flex items-center justify-center">
+          <svg viewBox="0 0 240 200" class="w-full max-w-xs">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+            <!-- conexiones -->
+            <g stroke="url(#g1)" stroke-width="1" opacity="0.5">
+              <line x1="40" y1="40" x2="120" y2="40" /><line x1="40" y1="40" x2="120" y2="100" /><line x1="40" y1="40" x2="120" y2="160" />
+              <line x1="40" y1="100" x2="120" y2="40" /><line x1="40" y1="100" x2="120" y2="100" /><line x1="40" y1="100" x2="120" y2="160" />
+              <line x1="40" y1="160" x2="120" y2="40" /><line x1="40" y1="160" x2="120" y2="100" /><line x1="40" y1="160" x2="120" y2="160" />
+              <line x1="120" y1="40" x2="200" y2="100" /><line x1="120" y1="100" x2="200" y2="100" /><line x1="120" y1="160" x2="200" y2="100" />
+            </g>
+            <!-- nodos input -->
+            <circle cx="40" cy="40" r="10" fill="#8b5cf6" /><circle cx="40" cy="100" r="10" fill="#8b5cf6" /><circle cx="40" cy="160" r="10" fill="#8b5cf6" />
+            <!-- hidden -->
+            <circle cx="120" cy="40" r="10" fill="#3b82f6" /><circle cx="120" cy="100" r="10" fill="#3b82f6" /><circle cx="120" cy="160" r="10" fill="#3b82f6" />
+            <!-- output -->
+            <circle cx="200" cy="100" r="10" fill="#34d399" />
+            <text x="40" y="190" text-anchor="middle" fill="#94a3b8" font-size="10">Entrada</text>
+            <text x="120" y="190" text-anchor="middle" fill="#94a3b8" font-size="10">Oculta</text>
+            <text x="200" y="130" text-anchor="middle" fill="#94a3b8" font-size="10">Salida</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Tipos de Redes Neuronales -->
+    <section>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center glow-accent">
+          <i class="icon-cpu text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">C. Tipos de Redes Neuronales</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-violet-500/50 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-violet-500/20 border border-violet-500/40 flex items-center justify-center mb-4">
+            <i class="icon-circle-dot text-violet-300"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-2">Redes Monocapa (Perceptrón)</h3>
+          <p class="text-sm text-slate-400">
+            El modelo más simple, propuesto por Rosenblatt. Una única capa de neuronas capaz de resolver
+            problemas linealmente separables.
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-blue-500/50 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center mb-4">
+            <i class="icon-arrow-right text-blue-300"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-2">Redes Feedforward</h3>
+          <p class="text-sm text-slate-400">
+            La información fluye en una sola dirección, de entrada a salida, sin ciclos. Base de las
+            arquitecturas multicapa (MLP).
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-emerald-500/50 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mb-4">
+            <i class="icon-image text-emerald-300"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-2">Redes Convolucionales (CNN)</h3>
+          <p class="text-sm text-slate-400">
+            Especializadas en procesar datos con estructura de cuadrícula como imágenes. Detectan patrones
+            espaciales mediante filtros convolucionales.
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-violet-500/50 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-violet-500/20 border border-violet-500/40 flex items-center justify-center mb-4">
+            <i class="icon-rotate-cw text-violet-300"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-2">Redes Recurrentes (RNN)</h3>
+          <p class="text-sm text-slate-400">
+            Incluyen ciclos que permiten mantener memoria del estado anterior. Ideales para datos
+            secuenciales como texto, audio o series temporales.
+          </p>
+        </article>
+
+        <article class="bg-card-glass border border-[#2a2a44] rounded-2xl p-6 hover:border-blue-500/50 transition-colors md:col-span-2 lg:col-span-1">
+          <div class="w-10 h-10 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center mb-4">
+            <i class="icon-sparkles text-blue-300"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-2">Transformers</h3>
+          <p class="text-sm text-slate-400">
+            Arquitectura basada en mecanismos de atención. Sustituyen a las RNN en tareas de lenguaje
+            natural y son la base de modelos como GPT y BERT.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#2a2a44] mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center text-sm text-slate-400">
+      © 2026 NeuralAcademy — Plataforma educativa de IA.
+    </div>
+  </footer>
+
+</body>
+</html>

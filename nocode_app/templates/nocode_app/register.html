@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro — NeuralAcademy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #060913;
+      /* Fondo con dos esferas de luz difuminadas de fondo (Cyberpunk style) */
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* ESTILOS INYECTADOS PARA LOS INPUTS DE DJANGO */
+    .django-input-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: 0.75rem;
+      color: #f3f4f6;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      margin-top: 0.375rem;
+    }
+
+    /* Efecto Focus: Borde violeta con un leve resplandor */
+    .django-input-field input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 15px rgba(167, 139, 250, 0.25);
+      background-color: rgba(15, 23, 42, 0.8);
+    }
+
+    /* Estilos para las etiquetas de ayuda o errores pequeños de Django */
+    .django-input-field ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0 0;
+      font-size: 0.75rem;
+      color: #f87171;
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+  <!-- Contenedor principal con efecto cristal animado (Glassmorphism) -->
+  <div class="w-full max-w-md p-8 rounded-2xl bg-slate-900/40 backdrop-blur-xl shadow-[0_0_50px_rgba(0,0,0,0.3)] border border-slate-800 relative overflow-hidden group">
+    
+    <!-- Línea decorativa brillante en la parte superior de la tarjeta -->
+    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-500 via-cyan-400 to-violet-500"></div>
+
+    <div class="text-center">
+      <!-- Icono/Logo minimalista improvisado -->
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+        </svg>
+      </div>
+
+      <h1 class="text-3xl font-extrabold text-white tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+        Crear cuenta
+      </h1>
+      <p class="text-sm text-slate-400 mt-1.5">Únete a la era No-Code en NeuralAcademy</p>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form method="post" class="mt-8 space-y-5">
+      {% csrf_token %}
+
+      <!-- Si existen errores globales en el formulario se muestran aquí -->
+      {% if form.non_field_errors %}
+        <div class="p-3 text-xs bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <!-- Campo: Usuario -->
+      <div class="django-input-field flex flex-col">
+        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-1">Usuario</label>
+        {{ form.username }}
+        {% if form.username.errors %}{{ form.username.errors }}{% endif %}
+      </div>
+
+      <!-- Campo: Contraseña -->
+      <div class="django-input-field flex flex-col">
+        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-1">Contraseña</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}{{ form.password1.errors }}{% endif %}
+      </div>
+
+      <!-- Campo: Confirmar Contraseña -->
+      <div class="django-input-field flex flex-col">
+        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-1">Confirmar contraseña</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}{{ form.password2.errors }}{% endif %}
+      </div>
+
+      <!-- BOTÓN CON EFECTO HOVER AVANZADO -->
+      <div class="pt-2">
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold shadow-[0_4px_20px_rgba(124,58,237,0.3)] hover:shadow-[0_4px_25px_rgba(6,182,212,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 cursor-pointer">
+          Registrarse
+        </button>
+      </div>
+    </form>
+
+    <!-- FOOTER -->
+    <p class="text-center text-sm text-slate-400 mt-6 border-t border-slate-800/60 pt-4">
+      ¿Ya tienes cuenta?
+      <a href="{% url 'login' %}" class="text-cyan-400 font-medium hover:text-cyan-300 transition-colors duration-150 ml-1 hover:underline">Iniciar sesión</a>
+    </p>
+
+  </div>
+
+</body>
+</html>
